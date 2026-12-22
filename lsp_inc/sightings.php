@@ -91,14 +91,14 @@ function upload_to_sheets( $data ): bool {
 	require get_template_directory().'/vendor/autoload.php';
 	$config = get_sightings_config();
 
-	$client = new Google\Client();
-	$client->setAuthConfig( $config['credentialsFile'] );
-	$client->setApplicationName( "Report a sighting" );
-	$client->addScope( [ 'https://www.googleapis.com/auth/spreadsheets' ] );
-	$service = new Google\Service\Sheets( $client );
-	$success = false;
-
 	try {
+		$client = new Google\Client();
+		$client->setAuthConfig( $config['credentialsFile'] );
+		$client->setApplicationName( "Report a sighting" );
+		$client->addScope( [ 'https://www.googleapis.com/auth/spreadsheets' ] );
+		$service = new Google\Service\Sheets( $client );
+		$success = false;
+
 		$values = [ array_values( $data ) ];
 		$body   = new Google_Service_Sheets_ValueRange( [
 			'values' => $values
