@@ -1,0 +1,34 @@
+@layer components {
+  .page.slug-gallery {
+    display: block;
+    width: auto;
+    margin: 0 5em;
+
+    .sidebar {
+      display: none;
+    }
+
+    .content {
+      max-width: none;
+      width: auto;
+    }
+  }
+
+  @media (width < 62rem) {
+    .page.slug-gallery {
+      margin: 0 2em;
+    }
+  }
+
+  @media (width < 48rem) {
+    .page.slug-gallery {
+      margin: 0 1em;
+    }
+  }
+
+  @media (width < 36rem) {
+    .page.slug-gallery {
+      margin: 0;
+    }
+  }
+}

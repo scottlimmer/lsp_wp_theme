@@ -34,5 +34,5 @@ jobs:
             **/.git*
             **/.git*/**
             **/node_modules/**
-            **/scss/**
+            **/src/css/**
             **/docker*

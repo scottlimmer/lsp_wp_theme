@@ -52,5 +52,11 @@ node_modules/
 /sightings.config.php
 /composer.phar
 /css/
+/webfonts/
+/vendor/
+/.pnpm-store
+
+/dist
+pnpm-*.yaml
 
 /lathams-snipe-project-*.json

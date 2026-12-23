@@ -18,21 +18,21 @@ class Mobile_Nav_Walker extends Walker_Nav_Menu {
 			$sub_menu_output = render_sub_menu( get_post( $data_object->object_id ) );
 			if ( ! empty( $sub_menu_output ) ) {
 				$output .= "</ul>{$n}";
-				$output .= "<ul class='nav navbar-nav sub-menu'>{$n}";
+				$output .= "<ul class='nav sub-menu'>{$n}";
 				$output .= $sub_menu_output;
 				$output .= "</ul>{$n}";
-				$output .= "<ul class='nav navbar-nav'>{$n}";
+				$output .= "<ul class='nav'>{$n}";
 			}
 		}
 
 		if ( $this->is_news_listing_page() && $data_object->object_id == get_option( 'page_for_posts' ) ) {
 			$output .= "</ul>{$n}";
-			$output .= "<ul class='nav navbar-nav sub-menu news-sub-menu'>{$n}";
+			$output .= "<ul class='nav sub-menu news-sub-menu'>{$n}";
 			foreach ( get_archive_years() as $row ) {
 				$output .= sprintf( '<li class="%s"><a href="%s">%s</a></li>', $year == $row->year ? 'current_page_item' : '', get_home_url() . '/' . $row->year, $row->year );
 			}
 			$output .= "</ul>{$n}";
-			$output .= "<ul class='nav navbar-nav '>{$n}";
+			$output .= "<ul class='nav'>{$n}";
 		}
 	}
 

@@ -1,0 +1,31 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap");
+
+/* WordPress content and plugin forms keep their own defaults; the theme defines its base styles below. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+@import "@fortawesome/fontawesome-free/css/fontawesome.css";
+@import "@fortawesome/fontawesome-free/css/solid.css";
+@import "@fortawesome/fontawesome-free/css/brands.css";
+
+@import "./base.css";
+@import "./front-page.css";
+@import "./news.css";
+@import "./gallery.css";
+
+@source "../../*.php";
+@source "../../partial";
+@source "../../lsp_inc";
+@source inline("padding");
+
+@theme {
+  --breakpoint-sm: 36rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 62rem;
+  --breakpoint-xl: 75rem;
+  --breakpoint-2xl: 87.5rem;
+  --font-sans: "DM Sans", sans-serif;
+  --font-display: "Josefin Sans", sans-serif;
+  --color-link: #006ce8;
+}

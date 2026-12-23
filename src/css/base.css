@@ -1,0 +1,364 @@
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #f6f6f6;
+    color: #212529;
+    font: 1.1rem/1.5 "DM Sans", sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    margin: 0 0 1rem;
+    font-family: "Josefin Sans", sans-serif;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.15rem;
+  }
+
+  h1 { font-size: clamp(1.8rem, 1.375rem + 1.5vw, 2.5rem); }
+  h2 { font-size: clamp(1.6rem, 1.325rem + .9vw, 2rem); }
+  h3 { font-size: clamp(1.45rem, 1.3rem + .6vw, 1.75rem); }
+  h4 { font-size: 1.5rem; }
+  h5 { font-size: 1.25rem; }
+  h6 { font-size: 1rem; }
+
+  p, ul, ol, figure {
+    margin: 0 0 1rem;
+  }
+
+  ul, ol {
+    padding-left: 32px;
+  }
+
+  a:link, a:visited, a:hover, a:active {
+    color: #006ce8;
+  }
+
+  img {
+    vertical-align: middle;
+  }
+
+  button, input, textarea {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .site-header {
+    display: flex;
+    align-items: center;
+    margin: 2em auto;
+
+    .brand {
+      h1 {
+        font-family: "Josefin Sans", sans-serif;
+        font-size: 32px;
+        text-transform: uppercase;
+        font-weight: 700;
+        margin-top: 0.2em;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .logo {
+        max-width: 80px;
+        display: inline-block;
+        margin-right: 20px;
+
+        img {
+          width: 80px;
+        }
+      }
+    }
+
+    .logo:hover img {
+      animation: logo 3s forwards ease-in-out;
+    }
+  }
+
+  @keyframes logo {
+    2%, 10% { transform: rotate(2deg); }
+    15% { transform: rotate(-25deg); }
+    25% { transform: rotate(-25deg) translateX(1000px); }
+    35% { transform: translateY(-300px) translateX(1000px); }
+    40% { transform: translateY(-300px); }
+    45% { transform: translateY(-300px) translateX(-1000px); }
+    75% { transform: translateY(-50px) translateX(-1000px); }
+  }
+
+  nav.primary, .sidebar .menu {
+    font-family: "Josefin Sans", sans-serif;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 1rem;
+    word-spacing: 0.2rem;
+  }
+
+  main.home, main.archive, main.single {
+    .sidebar .menu ul {
+      font-size: 1.2rem;
+    }
+  }
+
+  .nav, .sidebar .menu ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li a {
+      color: #000;
+      text-decoration: none;
+      padding: 6px 0;
+      display: block;
+
+      &::after {
+        display: block;
+        content: " ";
+        border-bottom: 1px solid #000;
+        height: 0;
+        transform: scaleX(0);
+        transition: transform .5s;
+        transform-origin: 0 0;
+      }
+    }
+
+    li.current_page_item a::after,
+    li.current_page_parent a::after,
+    li.current-page-ancestor a::after,
+    li a:hover::after {
+      transform: scaleX(1);
+    }
+  }
+
+  #main-menu .nav {
+    display: flex;
+    gap: 40px;
+  }
+
+  .mobile-menu {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(100%, 26rem);
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0 0 0 auto;
+    padding: 1.5rem;
+    border: 0;
+    background: #f6f6f6;
+    box-shadow: -1rem 0 2rem rgb(0 0 0 / .15);
+
+    &::backdrop {
+      background: rgb(0 0 0 / .45);
+    }
+
+    .nav li.current-page-ancestor a::after,
+    .nav li.current_page_parent a::after {
+      transform: scaleX(0);
+    }
+
+    .brand {
+      img {
+        height: 100px;
+        padding-right: 0.8em;
+      }
+
+      h1 {
+        font-family: "Josefin Sans", sans-serif;
+        text-transform: uppercase;
+        font-size: 1.4rem;
+        font-weight: 800;
+        line-height: 1.3;
+        margin-top: 0.2em;
+
+        a {
+          text-decoration: none;
+          color: inherit;
+        }
+      }
+    }
+  }
+
+  .sub-menu {
+    padding-left: 1.2rem;
+
+    .current_page_item:last-child {
+      margin-bottom: 0.3rem;
+    }
+  }
+
+  .news-sub-menu {
+    font-size: 1.1rem;
+  }
+
+  main {
+    line-height: 1.6;
+    width: 870px;
+    margin: 0 auto;
+
+    &.home, &.page, &.index, &.archive, &.single, &.four-zero-four {
+      display: grid;
+      grid-template-columns: 205px auto;
+      column-gap: 2em;
+    }
+
+    .content {
+      max-width: 50ch;
+      min-width: 0;
+    }
+  }
+
+  article {
+    p {
+      max-width: 50ch;
+    }
+
+    img {
+      max-width: min(100%, 50ch);
+      height: auto;
+      width: auto;
+    }
+
+    p, figure {
+      & + h2, & + h3 {
+        margin-top: 1em;
+      }
+    }
+  }
+
+  figure {
+    max-width: 100%;
+  }
+
+  .team-member {
+    margin-bottom: 2em;
+
+    img {
+      float: left;
+      padding: 0 1em 0 0;
+    }
+  }
+
+  figcaption {
+    padding: 0.5em 1em 1em;
+    font-size: 15px;
+
+    &.wp-element-caption {
+      text-align: center;
+    }
+  }
+
+  .wp-block-separator {
+    border-top: 1px solid #000;
+    opacity: 1;
+    margin: 2em 0;
+  }
+
+  table {
+    td, th {
+      padding: 0.3em;
+    }
+  }
+
+  .sidebar {
+    border-right: 1px solid #000;
+    padding-right: 2em;
+
+    .menu {
+      text-align: right;
+    }
+  }
+
+  div.wpforms-container-full .wpforms-confirmation-container-full,
+  div[submit-success] > .wpforms-confirmation-container-full:not(.wpforms-redirection-message) {
+    background: #ececec;
+    border: 1px solid #959595;
+  }
+
+  .sighting-input {
+    width: 100%;
+    padding: 6px 12px;
+    border: 1px solid #dee2e6;
+    border-radius: .375rem;
+    background: #fff;
+    color: #212529;
+    font-size: 16px;
+    line-height: 1.5;
+
+    &:focus-visible {
+      outline: 2px solid #006ce8;
+      outline-offset: 2px;
+    }
+  }
+
+  footer {
+    background: #731f80;
+    color: #fff;
+    font-family: "Josefin Sans", sans-serif;
+    text-transform: uppercase;
+    font-size: 1rem;
+    text-align: center;
+    padding: 2em;
+    margin-top: 3em;
+
+    .logos {
+      margin: 2.5em auto 0;
+      display: grid;
+      grid-template-columns: min-content min-content min-content;
+      column-gap: 50px;
+      justify-content: center;
+      align-items: center;
+
+      img {
+        max-height: 56px;
+      }
+    }
+  }
+
+  @media (width < 62rem) {
+    main.home, main.page, main.index, main.archive, main.single, main.four-zero-four {
+      display: block;
+      width: auto;
+    }
+
+    .content {
+      margin: 0 auto;
+    }
+
+    .sidebar {
+      display: none;
+    }
+  }
+
+  @media (width < 48rem) {
+    footer .logos {
+      display: flex;
+      flex-flow: row wrap;
+      justify-content: center;
+      gap: 50px;
+    }
+  }
+
+  @media (width < 36rem) {
+    .site-header {
+      margin: 1.5em auto 2em;
+
+      .brand {
+        h1 {
+          font-size: 1.3rem;
+        }
+
+        .logo img {
+          max-width: 50px;
+        }
+      }
+    }
+  }
+}

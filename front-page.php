@@ -28,7 +28,8 @@ get_header();
 
         <div class="text-tile survey-dates">
             <i class="fa-solid fa-calendar-days fa-2x"></i> <?php
-			echo get_field( 'survey_dates' ) ?: 'No survey dates have been scheduled for this season.';
+			$survey_dates = function_exists( 'get_field' ) ? get_field( 'survey_dates' ) : null;
+			echo $survey_dates ?: 'No survey dates have been scheduled for this season.';
 			?>
         </div>
 

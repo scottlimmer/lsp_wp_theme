@@ -15,10 +15,11 @@ function lsp_styles(): void {
 
 
 	wp_enqueue_script(
-		'main',
-		get_template_directory_uri() . '/dist/main.js',
+		'mobile-menu',
+		get_template_directory_uri() . '/src/js/menu.js',
 		[],
-		get_modified_time( get_template_directory() . '/dist/main.js' )
+		get_modified_time( get_template_directory() . '/src/js/menu.js' ),
+		true
 	);
 
 	if ( is_page( 'report-a-sighting' ) ) {
