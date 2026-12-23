@@ -52,3 +52,5 @@ node_modules/
 /sightings.config.php
 /composer.phar
 /css/
+
+/lathams-snipe-project-*.json
